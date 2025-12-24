@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTET CDP क्विज - बाल विकास एवं शिक्षाशास्त्र</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Mangal', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #1a2980 0%, #26d0ce 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .quiz-container {
+            padding: 30px;
+        }
+        
+        .question-number {
+            font-size: 18px;
+            color: #1a2980;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .question {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 18px 20px;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #1a2980;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        
+        .option.wrong {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        
+        .option.selected {
+            border-color: #1a2980;
+            background-color: #e3f2fd;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        #next-btn {
+            background-color: #1a2980;
+            color: white;
+        }
+        
+        #next-btn:hover {
+            background-color: #15246b;
+            transform: translateY(-2px);
+        }
+        
+        #next-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        #result-btn {
+            background-color: #26d0ce;
+            color: white;
+        }
+        
+        #result-btn:hover {
+            background-color: #20b7b5;
+            transform: translateY(-2px);
+        }
+        
+        .result-container {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-good {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 8px solid #155724;
+        }
+        
+        .score-average {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            color: #856404;
+            border: 8px solid #856404;
+        }
+        
+        .score-poor {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 8px solid #721c24;
+        }
+        
+        .score-percentage {
+            font-size: 48px;
+            font-weight: bold;
+        }
+        
+        .score-text {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .message {
+            font-size: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        
+        .good-message {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #155724;
+        }
+        
+        .average-message {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #856404;
+        }
+        
+        .poor-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #721c24;
+        }
+        
+        .wrong-answers {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .wrong-answer-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .wrong-answer-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .restart-btn {
+            background-color: #1a2980;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            background-color: #15246b;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #6c757d;
+            font-size: 16px;
+            border-top: 1px solid #dee2e6;
+            margin-top: 30px;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #495057;
+            display: none;
+        }
+        
+        .show-explanation {
+            display: block;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .quiz-container {
+                padding: 20px 15px;
+            }
+            
+            .question {
+                font-size: 20px;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 16px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CTET CDP क्विज - बाल विकास एवं शिक्षाशास्त्र</h1>
+            <p>30 प्रश्नों की परीक्षा तैयारी क्विज</p>
+        </div>
+        
+        <div id="quiz-section" class="quiz-container">
+            <div class="question-number" id="question-number">प्रश्न 1/30</div>
+            <div class="question" id="question">पियाजे के संज्ञानात्मक विकास सिद्धांत के अनुसार, "संरक्षण" की अवधारणा किस अवस्था में विकसित होती है?</div>
+            
+            <div class="options" id="options-container">
+                <!-- Options will be loaded by JavaScript -->
+            </div>
+            
+            <div class="explanation" id="explanation">
+                <!-- Explanation will be loaded by JavaScript -->
+            </div>
+            
+            <div class="button-container">
+                <button id="next-btn" onclick="nextQuestion()" disabled>अगला प्रश्न</button>
+                <button id="result-btn" onclick="showResult()" style="display: none;">परिणाम देखें</button>
+            </div>
+        </div>
+        
+        <div id="result-section" class="result-container">
+            <!-- Result will be loaded by JavaScript -->
+        </div>
+        
+        <div class="footer">
+            Created by Anurag | CTET CDP तैयारी क्विज
+        </div>
+    </div>
+
+    <script>
+        // CDP Questions Database
+        const questions = [
+            {
+                question: "पियाजे के संज्ञानात्मक विकास सिद्धांत के अनुसार, 'संरक्षण' की अवधारणा किस अवस्था में विकसित होती है?",
+                options: [
+                    "संवेदी-गामक अवस्था",
+                    "पूर्व-संक्रियात्मक अवस्था",
+                    "मूर्त-संक्रियात्मक अवस्था",
+                    "औपचारिक-संक्रियात्मक अवस्था"
+                ],
+                correct: 2,
+                explanation: "संरक्षण (Conservation) की अवधारणा 7-11 वर्ष की आयु (मूर्त-संक्रियात्मक अवस्था) में विकसित होती है, जहाँ बच्चे यह समझने लगते हैं कि पदार्थ की मात्रा आकार बदलने से नहीं बदलती।"
+            },
+            {
+                question: "'समीपस्थ विकास का क्षेत्र (ZPD)' की अवधारणा किसने प्रस्तावित की?",
+                options: [
+                    "जीन पियाजे",
+                    "एरिक एरिकसन",
+                    "लेव वाइगोत्स्की",
+                    "जेरोम ब्रूनर"
+                ],
+                correct: 2,
+                explanation: "समीपस्थ विकास का क्षेत्र (Zone of Proximal Development) सोवियत मनोवैज्ञानिक लेव वाइगोत्स्की द्वारा प्रस्तावित किया गया था। यह वह क्षेत्र है जहाँ बच्चा वयस्क या सहपाठियों की सहायता से कार्य कर सकता है।"
+            },
+            {
+                question: "कोहलबर्ग के नैतिक विकास सिद्धांत के किस स्तर पर व्यक्ति समाज के नियमों का पालन करता है?",
+                options: [
+                    "पूर्व-पारंपरिक स्तर",
+                    "पारंपरिक स्तर",
+                    "उत्तर-पारंपरिक स्तर",
+                    "स्वायत्त स्तर"
+                ],
+                correct: 1,
+                explanation: "पारंपरिक स्तर (Conventional Level) पर व्यक्ति समाज के नियमों और अपेक्षाओं का पालन करता है। यह 'अच्छा लड़का-अच्छी लड़की' अभिविन्यास और कानून एवं व्यवस्था अभिविन्यास को शामिल करता है।"
+            },
+            {
+                question: "बच्चों में 'स्कैफोल्डिंग' संबंधित है:",
+                options: [
+                    "पियाजे के सिद्धांत से",
+                    "वाइगोत्स्की के सिद्धांत से",
+                    "स्किनर के सिद्धांत से",
+                    "बैंडुरा के सिद्धांत से"
+                ],
+                correct: 1,
+                explanation: "स्कैफोल्डिंग (Scaffolding) वाइगोत्स्की के सामाजिक-सांस्कृतिक सिद्धांत से संबंधित है, जिसमें शिक्षक या वयस्क बच्चे की सीखने में सहायता करते हैं और धीरे-धीरे सहायता कम करते जाते हैं।"
+            },
+            {
+                question: "एक बच्चा चोरी करते हुए पकड़ा जाता है और कहता है 'चोरी करना गलत है क्योंकि इससे सजा मिल सकती है'। यह कोहलबर्ग के किस अवस्था का उदाहरण है?",
+                options: [
+                    "दंड और आज्ञापालन अभिविन्यास",
+                    "स्वार्थ अभिविन्यास",
+                    "अच्छा लड़का-अच्छी लड़की अभिविन्यास",
+                    "सामाजिक समझौता अभिविन्यास"
+                ],
+                correct: 0,
+                explanation: "यह दंड और आज्ञापालन अभिविन्यास (Punishment and Obedience Orientation) का उदाहरण है, जो कोहलबर्ग के पूर्व-पारंपरिक स्तर की पहली अवस्था है। इसमें बच्चा दंड से बचने के लिए नियमों का पालन करता है।"
+            },
+            {
+                question: "बहु-बुद्धि सिद्धांत (Multiple Intelligence Theory) किसने प्रस्तावित किया?",
+                options: [
+                    "अल्फ्रेड बिने",
+                    "हावर्ड गार्डनर",
+                    "लुईस थर्सटन",
+                    "रॉबर्ट स्टर्नबर्ग"
+                ],
+                correct: 1,
+                explanation: "बहु-बुद्धि सिद्धांत (Multiple Intelligence Theory) हावर्ड गार्डनर द्वारा 1983 में प्रस्तावित किया गया था। इसमें 8 प्रकार की बुद्धियाँ बताई गई हैं: भाषाई, तार्किक-गणितीय, स्थानिक, शारीरिक-गतिक, संगीतात्मक, अंतर्वैयक्तिक, बाह्यवैयक्तिक और प्राकृतिक।"
+            },
+            {
+                question: "एरिक एरिकसन के मनोसामाजिक विकास सिद्धांत के अनुसार, 'पहचान बनाम भूमिका संशय' संकट किस अवस्था में होता है?",
+                options: [
+                    "बचपन",
+                    "किशोरावस्था",
+                    "प्रौढ़ावस्था",
+                    "वृद्धावस्था"
+                ],
+                correct: 1,
+                explanation: "एरिक एरिकसन के अनुसार, 'पहचान बनाम भूमिका संशय' (Identity vs Role Confusion) संकट किशोरावस्था (12-18 वर्ष) में होता है। इस अवस्था में किशोर अपनी पहचान खोजने का प्रयास करता है।"
+            },
+            {
+                question: "एक बच्चा जो भाषा सीख रहा है, वह 'गाड़ी' के लिए 'टट्टू' शब्द का प्रयोग करता है। यह किस भाषाई त्रुटि का उदाहरण है?",
+                options: [
+                    "अतिव्याप्ति (Overextension)",
+                    "अल्पव्याप्ति (Underextension)",
+                    "शब्द निर्माण (Word Coinage)",
+                    "व्याकरणिक त्रुटि"
+                ],
+                correct: 0,
+                explanation: "यह अतिव्याप्ति (Overextension) का उदाहरण है, जहाँ बच्चा एक शब्द का प्रयोग उसके वास्तविक अर्थ से अधिक व्यापक रूप में करता है। उदाहरण के लिए, सभी पुरुषों को 'पापा' कहना।"
+            },
+            {
+                question: "सीखने का 'सिद्धांत अनुबंधन' (Operant Conditioning) किससे संबंधित है?",
+                options: [
+                    "इवान पावलोव",
+                    "बी.एफ. स्किनर",
+                    "जॉन वाटसन",
+                    "अल्बर्ट बंडुरा"
+                ],
+                correct: 1,
+                explanation: "सिद्धांत अनुबंधन (Operant Conditioning) बी.एफ. स्किनर द्वारा प्रतिपादित किया गया था। इसमें व्यवहार के परिणामों के आधार पर व्यवहार में परिवर्तन होता है - पुरस्कार से व्यवहार की पुनरावृत्ति और दंड से व्यवहार में कमी आती है।"
+            },
+            {
+                question: "बाल विकास के अध्ययन में 'अनुदैर्ध्य अध्ययन' (Longitudinal Study) से क्या तात्पर्य है?",
+                options: [
+                    "विभिन्न आयु के बच्चों का एक ही समय में अध्ययन",
+                    "एक ही बच्चे का लंबे समय तक अध्ययन",
+                    "असामान्य बच्चों का अध्ययन",
+                    "विभिन्न संस्कृतियों के बच्चों का तुलनात्मक अध्ययन"
+                ],
+                correct: 1,
+                explanation: "अनुदैर्ध्य अध्ययन (Longitudinal Study) में शोधकर्ता एक ही व्यक्ति या समूह का लंबे समय तक (कई वर्षों) अध्ययन करता है, ताकि विकासात्मक परिवर्तनों को समझा जा सके।"
+            },
+            {
+                question: "पियाजे के अनुसार, 'केंद्रीकरण' (Centration) किस अवस्था की विशेषता है?",
+                options: [
+                    "संवेदी-गामक अवस्था",
+                    "पूर्व-संक्रियात्मक अवस्था",
+                    "मूर्त-संक्रियात्मक अवस्था",
+                    "औपचारिक-संक्रियात्मक अवस्था"
+                ],
+                correct: 1,
+                explanation: "केंद्रीकरण (Centration) पूर्व-संक्रियात्मक अवस्था (2-7 वर्ष) की विशेषता है, जिसमें बच्चा किसी वस्तु या स्थिति के केवल एक पहलू पर ध्यान केंद्रित करता है और अन्य पहलुओं को नजरअंदाज कर देता है।"
+            },
+            {
+                question: "एक शिक्षक छात्रों को समूह में कार्य देता है और मार्गदर्शन करता है। यह किस सिद्धांत पर आधारित है?",
+                options: [
+                    "व्यवहारवाद",
+                    "संरचनावाद",
+                    "सहयोगात्मक अधिगम",
+                    "प्रोग्राम्ड शिक्षण"
+                ],
+                correct: 2,
+                explanation: "यह सहयोगात्मक अधिगम (Collaborative Learning) के सिद्धांत पर आधारित है, जो वाइगोत्स्की के सामाजिक-सांस्कृतिक सिद्धांत से संबंधित है। इसमें छात्र समूह में कार्य करके एक-दूसरे से सीखते हैं।"
+            },
+            {
+                question: "बच्चों में 'सामाजिक संदर्भन' (Social Referencing) सबसे पहले किस आयु में देखा जाता है?",
+                options: [
+                    "0-6 माह",
+                    "6-12 माह",
+                    "1-2 वर्ष",
+                    "2-3 वर्ष"
+                ],
+                correct: 1,
+                explanation: "सामाजिक संदर्भन (Social Referencing) लगभग 8-10 माह की आयु में शुरू होता है, जब शिशु अपने देखभालकर्ता के चेहरे के भाव और प्रतिक्रियाओं को देखकर नई स्थितियों का आकलन करता है।"
+            },
+            {
+                question: "निम्नलिखित में से कौन-सा सीखने का सिद्धांत 'प्रयास और त्रुटि' से संबंधित है?",
+                options: [
+                    "एडवर्ड थॉर्नडाइक",
+                    "इवान पावलोव",
+                    "जॉन ड्यूई",
+                    "मारिया मॉन्टेसरी"
+                ],
+                correct: 0,
+                explanation: "'प्रयास और त्रुटि' (Trial and Error) सीखने का सिद्धांत एडवर्ड थॉर्नडाइक से संबंधित है, जिन्होंने 'प्रभाव का नियम' (Law of Effect) प्रतिपादित किया था।"
+            },
+            {
+                question: "बच्चे का विकास निरंतरता की प्रक्रिया है - यह कथन किस सिद्धांत से संबंधित है?",
+                options: [
+                    "निरंतरता का सिद्धांत",
+                    "अंत:क्रिया का सिद्धांत",
+                    "व्यक्तिगत भिन्नता का सिद्धांत",
+                    "एकीकरण का सिद्धांत"
+                ],
+                correct: 0,
+                explanation: "यह निरंतरता के सिद्धांत (Principle of Continuity) से संबंधित है, जिसके अनुसार विकास एक निरंतर प्रक्रिया है जो गर्भावस्था से लेकर वृद्धावस्था तक चलती रहती है।"
+            },
+            {
+                question: "मानसिक मंदता के निदान के लिए IQ स्कोर की सीमा क्या है?",
+                options: [
+                    "70 से नीचे",
+                    "70-85",
+                    "85-100",
+                    "100-115"
+                ],
+                correct: 0,
+                explanation: "मानसिक मंदता (Intellectual Disability) के निदान के लिए IQ स्कोर 70 या उससे नीचे होना चाहिए, साथ ही अनुकूली व्यवहार में कमी भी होनी चाहिए।"
+            },
+            {
+                question: "निम्नलिखित में से कौन-सा अधिगम अक्षमता (Learning Disability) का प्रकार नहीं है?",
+                options: [
+                    "डिस्लेक्सिया",
+                    "डिस्कैल्कुलिया",
+                    "डिस्ग्राफिया",
+                    "डिस्फेसिया"
+                ],
+                correct: 3,
+                explanation: "डिस्फेसिया (Dysphasia) भाषा विकार है, जबकि डिस्लेक्सिया (पढ़ने में कठिनाई), डिस्कैल्कुलिया (गणित में कठिनाई) और डिस्ग्राफिया (लिखने में कठिनाई) अधिगम अक्षमताएँ हैं।"
+            },
+            {
+                question: "मानव विकास के संदर्भ में 'महत्वपूर्ण अवधि' (Critical Period) से क्या तात्पर्य है?",
+                options: [
+                    "वह अवधि जब विकास सबसे तेज होता है",
+                    "वह अवधि जब किसी विशेष कौशल का विकास आसानी से हो सकता है",
+                    "वह अवधि जब बच्चा स्कूल जाना शुरू करता है",
+                    "वह अवधि जब बच्चा किशोरावस्था में प्रवेश करता है"
+                ],
+                correct: 1,
+                explanation: "महत्वपूर्ण अवधि (Critical Period) वह समयावधि है जब किसी विशेष कौशल या क्षमता का विकास सबसे आसानी से और प्रभावी ढंग से हो सकता है। उदाहरण: भाषा अर्जन की महत्वपूर्ण अवधि।"
+            },
+            {
+                question: "सीखने में 'स्थानांतरण' (Transfer of Learning) से क्या तात्पर्य है?",
+                options: [
+                    "एक विषय से दूसरे विषय में जाना",
+                    "एक स्थिति में सीखे गए ज्ञान का दूसरी स्थिति में प्रयोग",
+                    "शिक्षक का परिवर्तन",
+                    "स्कूल का परिवर्तन"
+                ],
+                correct: 1,
+                explanation: "स्थानांतरण (Transfer of Learning) से तात्पर्य है कि एक स्थिति या कार्य में सीखे गए ज्ञान, कौशल या अभिवृत्ति का दूसरी स्थिति या कार्य में प्रयोग किया जाना।"
+            },
+            {
+                question: "निम्नलिखित में से कौन-सी पूर्व-संक्रियात्मक अवस्था की विशेषता नहीं है?",
+                options: [
+                    "केंद्रीकरण",
+                    "जीववाद",
+                    "उत्क्रमणीयता",
+                    "स्वकेंद्रितता"
+                ],
+                correct: 2,
+                explanation: "उत्क्रमणीयता (Reversibility) मूर्त-संक्रियात्मक अवस्था की विशेषता है, पूर्व-संक्रियात्मक अवस्था की नहीं। पूर्व-संक्रियात्मक बच्चे मानसिक रूप से क्रियाओं को उलट नहीं सकते।"
+            },
+            {
+                question: "बच्चों में 'आत्म-विनियमित अधिगम' (Self-Regulated Learning) को बढ़ावा देने के लिए शिक्षक को क्या करना चाहिए?",
+                options: [
+                    "कठोर अनुशासन बनाए रखना",
+                    "बच्चों को अपने अधिगम के लिए जिम्मेदार बनाना",
+                    "सभी बच्चों को एक जैसा पढ़ाना",
+                    "अधिक होमवर्क देना"
+                ],
+                correct: 1,
+                explanation: "आत्म-विनियमित अधिगम (Self-Regulated Learning) को बढ़ावा देने के लिए शिक्षक को बच्चों को अपने अधिगम के लिए जिम्मेदार बनाना चाहिए, लक्ष्य निर्धारण करना सिखाना चाहिए और स्व-मूल्यांकन करने के अवसर प्रदान करने चाहिए।"
+            },
+            {
+                question: "मानव विकास के संदर्भ में 'समीपस्थ विकास का क्षेत्र' (ZPD) में शिक्षक की भूमिका क्या है?",
+                options: [
+                    "ज्ञान का स्थानांतरण करना",
+                    "स्कैफोल्डिंग प्रदान करना",
+                    "केवल मूल्यांकन करना",
+                    "केवल व्याख्यान देना"
+                ],
+                correct: 1,
+                explanation: "समीपस्थ विकास के क्षेत्र (ZPD) में शिक्षक की भूमिका स्कैफोल्डिंग (Scaffolding) प्रदान करना है - उचित सहायता और मार्गदर्शन देकर बच्चे को उसके ZPD में कार्य करने में सहायता करना।"
+            },
+            {
+                question: "बच्चों में 'सृजनात्मकता' (Creativity) के विकास के लिए कौन-सा उपाय सही नहीं है?",
+                options: [
+                    "खुले-अंत वाले प्रश्न पूछना",
+                    "गलतियों को सहजता से लेना",
+                    "केवल एक सही उत्तर की अपेक्षा करना",
+                    "विभिन्न दृष्टिकोणों को प्रोत्साहित करना"
+                ],
+                correct: 2,
+                explanation: "सृजनात्मकता के विकास के लिए केवल एक सही उत्तर की अपेक्षा करना उचित नहीं है। बल्कि, विभिन्न दृष्टिकोणों, गलतियों को सीखने के अवसर के रूप में देखना, और खुले-अंत वाले प्रश्न पूछना चाहिए।"
+            },
+            {
+                question: "निम्नलिखित में से कौन-सा विकासात्मक विकार (Developmental Disorder) है?",
+                options: [
+                    "ऑटिज्म स्पेक्ट्रम विकार",
+                    "मधुमेह",
+                    "उच्च रक्तचाप",
+                    "दमा"
+                ],
+                correct: 0,
+                explanation: "ऑटिज्म स्पेक्ट्रम विकार (Autism Spectrum Disorder) एक विकासात्मक विकार है जो बचपन में शुरू होता है और सामाजिक संचार, संवाद एवं व्यवहार में कठिनाइयों से चिह्नित होता है।"
+            },
+            {
+                question: "बाल केंद्रित शिक्षा (Child-Centered Education) का मुख्य सिद्धांत क्या है?",
+                options: [
+                    "शिक्षक सभी निर्णय लेता है",
+                    "बच्चे की रुचियों और आवश्यकताओं को केंद्र में रखना",
+                    "पाठ्यपुस्तक को केंद्र में रखना",
+                    "परीक्षा को केंद्र में रखना"
+                ],
+                correct: 1,
+                explanation: "बाल केंद्रित शिक्षा (Child-Centered Education) का मुख्य सिद्धांत है कि शिक्षण-अधिगम प्रक्रिया में बच्चे की रुचियों, आवश्यकताओं और क्षमताओं को केंद्र में रखा जाए। यह दृष्टिकोण जॉन ड्यूई की शिक्षा दर्शन से प्रभावित है।"
+            },
+            {
+                question: "विकास की दिशा के संदर्भ में 'सिर से पैर की ओर' (Cephalocaudal) सिद्धांत क्या बताता है?",
+                options: [
+                    "विकास सिर से शुरू होकर पैरों की ओर बढ़ता है",
+                    "विकास पैरों से शुरू होकर सिर की ओर बढ़ता है",
+                    "विकास शरीर के केंद्र से बाहर की ओर बढ़ता है",
+                    "विकास बाहर से केंद्र की ओर बढ़ता है"
+                ],
+                correct: 0,
+                explanation: "सिर से पैर की ओर (Cephalocaudal) सिद्धांत के अनुसार, विकास सिर से शुरू होता है और धीरे-धीरे नीचे की ओर बढ़ता है। शिशु पहले सिर उठाना सीखता है, फिर बैठना, फिर खड़ा होना और अंत में चलना।"
+            },
+            {
+                question: "बच्चों में 'नैतिक विकास' को प्रभावित करने वाला सबसे महत्वपूर्ण कारक क्या है?",
+                options: [
+                    "आनुवंशिकता",
+                    "सामाजिक अनुकरण और अंतःक्रिया",
+                    "स्कूल का वातावरण",
+                    "आर्थिक स्थिति"
+                ],
+                correct: 1,
+                explanation: "बच्चों में नैतिक विकास को प्रभावित करने वाला सबसे महत्वपूर्ण कारक सामाजिक अनुकरण और अंतःक्रिया है। बच्चे अपने माता-पिता, शिक्षकों और साथियों के व्यवहार को देखकर और उनसे अंतःक्रिया करके नैतिक मूल्य सीखते हैं।"
+            },
+            {
+                question: "समावेशी शिक्षा (Inclusive Education) का उद्देश्य क्या है?",
+                options: [
+                    "केवल विशेष आवश्यकता वाले बच्चों को शिक्षा देना",
+                    "सभी बच्चों को एक साथ शिक्षा देना",
+                    "अलग-अलग कक्षाओं में अलग-अलग बच्चों को पढ़ाना",
+                    "केवल प्रतिभाशाली बच्चों को शिक्षा देना"
+                ],
+                correct: 1,
+                explanation: "समावेशी शिक्षा (Inclusive Education) का उद्देश्य है कि सभी बच्चों (सामान्य, प्रतिभाशाली, विशेष आवश्यकता वाले, विभिन्न सामाजिक-आर्थिक पृष्ठभूमि के) को एक ही कक्षा में साथ-साथ शिक्षा दी जाए।"
+            },
+            {
+                question: "बच्चों की स्मृति (Memory) को बेहतर बनाने के लिए कौन-सी विधि प्रभावी है?",
+                options: [
+                    "रट्टा मारकर याद करना",
+                    "अर्थपूर्ण अधिगम और संगठन",
+                    "लंबे समय तक बैठकर पढ़ना",
+                    "केवल लिखकर याद करना"
+                ],
+                correct: 1,
+                explanation: "बच्चों की स्मृति को बेहतर बनाने के लिए अर्थपूर्ण अधिगम (Meaningful Learning) और संगठन (Organization) सबसे प्रभावी विधियाँ हैं। नई जानकारी को पुराने ज्ञान से जोड़ना और उसे व्यवस्थित करना स्मृति में सुधार करता है।"
+            },
+            {
+                question: "बच्चों में भावनात्मक बुद्धि (Emotional Intelligence) के विकास के लिए शिक्षक को क्या करना चाहिए?",
+                options: [
+                    "भावनाओं को नजरअंदाज करना",
+                    "भावनाओं के नामकरण और अभिव्यक्ति को प्रोत्साहित करना",
+                    "केवल अकादमिक उपलब्धि पर ध्यान देना",
+                    "भावनात्मक मुद्दों को अनुशासन समस्या मानना"
+                ],
+                correct: 1,
+                explanation: "बच्चों में भावनात्मक बुद्धि के विकास के लिए शिक्षक को भावनाओं के नामकरण, पहचान और उचित अभिव्यक्ति को प्रोत्साहित करना चाहिए। साथ ही, सहानुभूति, आत्म-जागरूकता और सामाजिक कौशल विकसित करने में मदद करनी चाहिए।"
+            }
+        ];
+
+        // Quiz Variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let userAnswers = [];
+        let quizCompleted = false;
+
+        // Initialize Quiz
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedOption = null;
+            userAnswers = [];
+            quizCompleted = false;
+            document.getElementById('quiz-section').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('result-btn').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('question-number').textContent = `प्रश्न ${currentQuestionIndex + 1}/30`;
+            document.getElementById('question').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['(a)', '(b)', '(c)', '(d)'];
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionDiv.addEventListener('click', () => selectOption(index, optionDiv));
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Reset explanation
+            document.getElementById('explanation').classList.remove('show-explanation');
+            document.getElementById('explanation').innerHTML = '';
+            
+            // Update button text
+            if (currentQuestionIndex === questions.length - 1) {
+                document.getElementById('next-btn').textContent = 'अंतिम प्रश्न';
+                document.getElementById('result-btn').style.display = 'inline-block';
+            } else {
+                document.getElementById('next-btn').textContent = 'अगला प्रश्न';
+                document.getElementById('result-btn').style.display = 'none';
+            }
+        }
+
+        // Select Option
+        function selectOption(optionIndex, optionElement) {
+            // Reset previous selection
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+                opt.classList.remove('correct', 'wrong');
+            });
+            
+            // Mark selected option
+            optionElement.classList.add('selected');
+            selectedOption = optionIndex;
+            
+            // Enable next button
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        // Next Question
+        function nextQuestion() {
+            if (selectedOption === null) return;
+            
+            const question = questions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            const explanationDiv = document.getElementById('explanation');
+            
+            // Store user answer
+            userAnswers.push({
+                question: question.question,
+                selected: selectedOption,
+                correct: question.correct,
+                explanation: question.explanation
+            });
+            
+            // Check if answer is correct
+            if (selectedOption === question.correct) {
+                score++;
+                options[selectedOption].classList.add('correct');
+            } else {
+                options[selectedOption].classList.add('wrong');
+                options[question.correct].classList.add('correct');
+            }
+            
+            // Show explanation
+            explanationDiv.innerHTML = `<strong>व्याख्या:</strong> ${question.explanation}`;
+            explanationDiv.classList.add('show-explanation');
+            
+            // Disable further selection
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Update button
+            document.getElementById('next-btn').disabled = true;
+            
+            // Move to next question or show result
+            setTimeout(() => {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                } else {
+                    quizCompleted = true;
+                    document.getElementById('next-btn').textContent = 'परिणाम देखें';
+                    document.getElementById('next-btn').onclick = showResult;
+                    document.getElementById('next-btn').disabled = false;
+                }
+            }, 2000);
+        }
+
+        // Show Result
+        function showResult() {
+            if (!quizCompleted && currentQuestionIndex < questions.length - 1) {
+                alert('कृपया सभी प्रश्नों के उत्तर दें!');
+                return;
+            }
+            
+            document.getElementById('quiz-section').style.display = 'none';
+            const resultSection = document.getElementById('result-section');
+            resultSection.style.display = 'block';
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            // Determine score category
+            let scoreClass, scoreMessage, mainMessage;
+            
+            if (percentage >= 80) {
+                scoreClass = 'score-good';
+                mainMessage = 'बहुत बढ़िया! उत्कृष्ट तैयारी है!';
+                scoreMessage = 'आपकी तैयारी बहुत अच्छी है। आप CTET परीक्षा के लिए तैयार हैं। बस रिवीजन करते रहें और मॉक टेस्ट देते रहें।';
+            } else if (percentage >= 50) {
+                scoreClass = 'score-average';
+                mainMessage = 'अच्छा प्रयास! लेकिन और अभ्यास की जरूरत है।';
+                scoreMessage = 'आपकी तैयारी औसत है। कुछ टॉपिक्स पर और ध्यान देने की जरूरत है। NCERT और महत्वपूर्ण टॉपिक्स का रिवीजन करें।';
+            } else {
+                scoreClass = 'score-poor';
+                mainMessage = 'अभ्यास और जरूरी है!';
+                scoreMessage = 'आपको और अभ्यास की जरूरत है। रील्स स्क्रॉल बंद कर दीजिए और NCERT की किताबें पढ़ना शुरू कर दीजिए। नियमित अभ्यास से आप सुधार कर सकते हैं।';
+            }
+            
+            // Generate wrong answers summary
+            let wrongAnswersHTML = '';
+            if (score < questions.length) {
+                wrongAnswersHTML = '<h3>आपके गलत उत्तरों का विश्लेषण:</h3>';
+                userAnswers.forEach((answer, index) => {
+                    if (answer.selected !== answer.correct) {
+                        const letters = ['(a)', '(b)', '(c)', '(d)'];
+                        wrongAnswersHTML += `
+                            <div class="wrong-answer-item">
+                                <p><strong>प्रश्न ${index + 1}:</strong> ${answer.question}</p>
+                                <p><strong>आपने चुना:</strong> ${letters[answer.selected]} (गलत)</p>
+                                <p><strong>सही उत्तर:</strong> ${letters[answer.correct]}</p>
+                                <p><strong>व्याख्या:</strong> ${answer.explanation}</p>
+                            </div>
+                        `;
+                    }
+                });
+            }
+            
+            resultSection.innerHTML = `
+                <h2>आपका परिणाम</h2>
+                <div class="score-circle ${scoreClass}">
+                    <div class="score-percentage">${percentage}%</div>
+                    <div>${score}/30 सही उत्तर</div>
+                </div>
+                <div class="score-text">${mainMessage}</div>
+                <div class="message ${scoreClass.split('-')[1]}-message">
+                    ${scoreMessage}
+                </div>
+                
+                ${wrongAnswersHTML ? `
+                <div class="wrong-answers">
+                    ${wrongAnswersHTML}
+                    <p><strong>सुझाव:</strong> इन गलत उत्तरों का स्क्रीनशॉट ले लें और रिवीजन के लिए इस्तेमाल करें।</p>
+                </div>
+                ` : '<p>बधाई हो! आपने सभी प्रश्नों के सही उत्तर दिए!</p>'}
+                
+                <button class="restart-btn" onclick="initQuiz()">फिर से प्रश्नोत्तरी शुरू करें</button>
+            `;
+        }
+
+        // Initialize on page load
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
